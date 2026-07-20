@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/*
+ * DCO — neo-brutalist.
+ *
+ * Rules of this system, so it stays coherent as it grows:
+ *   1. No border radius. Anywhere.
+ *   2. Shadows are solid offsets, never blurred. A blur is the soft depth this
+ *      style exists to reject.
+ *   3. Every saturated fill carries its own foreground — white only survives on
+ *      the deep blue. Black on flame and acid, measured, not guessed.
+ *   4. Borders are structural: 3px, full ink, never a hairline.
+ */
+:root {
+  --ground: #e8e4da;
+  --panel: #ffffff;
+  --sunken: #dcd7ca;
+  --ink: #0a0a0a;
+  --mute: #4a4a4a;
+  /* 5.11:1 on the sunken band, which is the tightest ground it lands on. */
+  --faint: #565656;
+
+  --blue: #2b2ae0;
+  --flame: #ff5c2b;
+  --acid: #00c46a;
+
+  --on-blue: #ffffff;
+  --on-flame: #0a0a0a;
+  --on-acid: #0a0a0a;
+
+  --bd: 3px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --dot: rgba(10, 10, 10, 0.11);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #14120f;
+    --panel: #1e1b17;
+    --sunken: #0c0b09;
+    --ink: #f5f1e8;
+    --mute: #b0a99e;
+    --faint: #8e877c;
+    /* Fills stay saturated in both themes — they're the brand, not the theme.
+       Blue lifts slightly so white keeps its contrast on a dark page. */
+    --blue: #4a49ff;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 4px 4px 0 var(--ink);
+    --dot: rgba(245, 241, 232, 0.09);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #14120f;
+  --panel: #1e1b17;
+  --sunken: #0c0b09;
+  --ink: #f5f1e8;
+  --mute: #b0a99e;
+  --faint: #8e877c;
+  --blue: #4a49ff;
+  --dot: rgba(245, 241, 232, 0.09);
+}
+
+:root[data-theme="light"] {
+  --ground: #e8e4da;
+  --panel: #ffffff;
+  --sunken: #dcd7ca;
+  --ink: #0a0a0a;
+  --mute: #4a4a4a;
+  --faint: #565656;
+  --blue: #2b2ae0;
+  --dot: rgba(10, 10, 10, 0.11);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-flame: var(--flame);
+  --color-acid: var(--acid);
+
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  background-color: var(--ground);
+  /* Halftone. Texture is the third leg of the 2026 formula — a flat fill reads
+     as unfinished, a dot screen reads as printed. */
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  background-attachment: fixed;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--flame);
+  color: var(--on-flame);
+}
+
+:focus-visible {
+  outline: var(--bd) solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---- Utilities the whole page is built from ---- */
+
+@utility brut {
+  border: var(--bd) solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+@utility brut-sm {
+  border: var(--bd) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+@utility brut-flat {
+  border: var(--bd) solid var(--ink);
+}
+
+/* Press: the element travels into its own shadow. */
+@utility press {
+  transition:
+    transform 90ms ease,
+    box-shadow 90ms ease;
+}
+.press:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.press:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* ---- Marquee ---- */
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* -50%: the track holds the content twice, so one full pass loops seamlessly. */
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+
+.marquee-fast .marquee-track {
+  animation-duration: 20s;
+}
+
+.marquee-rev .marquee-track {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    /* Without the animation the doubled track is just duplicate content;
+       clip it so screen readers and eyes see one copy. */
+    width: 100%;
+    overflow: hidden;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────── Hero easter egg ───────────────
+ *
+ * Hover DECORATIVE and the word becomes decorative, then the page owns up to
+ * it in a footnote. The joke only works because of the footnote — without it
+ * this is a flourish on a headline that bans flourishes.
+ *
+ * Animates background-position, transform and opacity only. Nothing here
+ * triggers layout, because this site publishes its own INP downstairs.
+ */
+
+/* No display set: the host wraps a block heading on the homepage and an inline
+   span in the studies page. Let the context decide. */
+.egg-host {
+  position: relative;
+}
+
+.egg-word {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  padding-inline: 0.75rem;
+  line-height: 0.9;
+  /* Declared up front so hover animates position, never a fresh repaint.
+     Every stop clears 4.5:1 against white — garish is a choice, illegible
+     is a bug.
+     The first third is a flat blue plateau: at background-size 300% the
+     element shows one third of the image at a time, so at rest the word is
+     indistinguishable from the plain blue block. The colour only exists
+     once you go looking for it. */
+  background-image: linear-gradient(
+    100deg,
+    #2b2ae0 0%,
+    #2b2ae0 34%,
+    #5b21e0 45%,
+    #8a1fd0 56%,
+    #c11fa8 67%,
+    #e01f6b 78%,
+    #8a1fd0 89%,
+    #2b2ae0 100%
+  );
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  transition: background-position 900ms ease;
+}
+
+.egg-word:hover,
+.egg-word:focus-visible {
+  animation:
+    egg-sweep 2.4s linear infinite,
+    egg-wobble 900ms ease-in-out infinite;
+}
+
+@keyframes egg-sweep {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes egg-wobble {
+  0%,
+  100% {
+    transform: rotate(-0.9deg) scale(1.01);
+  }
+  50% {
+    transform: rotate(0.9deg) scale(1.01);
+  }
+}
+
+.egg-word::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-position: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.egg-word:hover::after,
+.egg-word:focus-visible::after {
+  opacity: 1;
+  animation: egg-sheen 1.6s ease-in-out infinite;
+}
+
+@keyframes egg-sheen {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.egg-sparkles {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+}
+
+.egg-sparkles span {
+  position: absolute;
+  font-size: 0.3em;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.4);
+  color: #ffd93d;
+  text-shadow: 0 0 12px rgba(255, 217, 61, 0.9);
+}
+
+.egg-host:hover .egg-sparkles span,
+.egg-host:focus-within .egg-sparkles span {
+  animation: egg-twinkle 1.5s ease-in-out infinite;
+}
+
+@keyframes egg-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+/* Always in flow, only ever fading — an element that appears on hover would
+   push the page down and register as layout shift. */
+.egg-footnote {
+  display: block;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 220ms ease 340ms,
+    transform 220ms ease 340ms;
+}
+
+.egg-host:hover .egg-footnote,
+.egg-host:focus-within .egg-footnote {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The joke still lands, it just holds still. */
+  .egg-word:hover,
+  .egg-word:focus-visible,
+  .egg-word:hover::after,
+  .egg-host:hover .egg-sparkles span {
+    animation: none !important;
+  }
+  .egg-word:hover,
+  .egg-word:focus-visible {
+    background-position: 60% 0;
+  }
+  .egg-host:hover .egg-sparkles span,
+  .egg-host:focus-within .egg-sparkles span {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
