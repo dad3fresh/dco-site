@@ -385,10 +385,10 @@ export default function Home() {
             site has to produce.
           </p>
           <a
-            href="mailto:hello@dco.studio"
+            href="mailto:hello@douglas-code.com"
             className="brut press mt-8 inline-block bg-panel px-6 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-ink"
           >
-            hello@dco.studio
+            hello@douglas-code.com
           </a>
         </section>
       </main>
