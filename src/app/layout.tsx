@@ -30,11 +30,6 @@ const description =
 export const metadata: Metadata = {
   title: "DCO — Nothing here is decorative",
   description,
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
   openGraph: {
     title: "DCO — Nothing here is decorative",
     description,
