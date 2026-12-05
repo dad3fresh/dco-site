@@ -132,9 +132,9 @@ export default function Home() {
         <span className="font-display text-2xl font-black tracking-[-0.05em]">DCO</span>
         <nav className="flex items-center gap-2 sm:gap-3">
           {[
-            ["Standard", "#standard"],
-            ["Work", "#work"],
             ["Pricing", "#pricing"],
+            ["Work", "#work"],
+            ["Standard", "#standard"],
             ["Start", "#get-started"],
           ].map(([label, href]) => (
             <a
@@ -210,40 +210,88 @@ export default function Home() {
 
         <Marquee items={TICKER} />
 
-        {/* ---------- STANDARD ---------- */}
-        <section id="standard" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
+        {/* ---------- PRICING ---------- */}
+        <section id="pricing" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
           <SectionHead
             n="01"
-            label="The standard"
-            title="A claim you can measure is the only kind worth making"
+            label="Web development packages"
+            title="Which package is right for you?"
             fill="bg-blue text-[var(--on-blue)]"
           />
 
-          <p className="mb-8 max-w-[62ch] text-sm leading-relaxed text-mute">
-            Google&rsquo;s thresholds are the floor, not the target. We budget roughly 30%
-            under each one, so there&rsquo;s headroom for the marketing tag that always
-            arrives late. The numbers at the bottom of this page are this page, measured live.
+          <p className="mb-10 max-w-[62ch] text-sm leading-relaxed text-mute">
+            Flat prices, fixed scope, no surprise invoices. Every package is mobile
+            responsive and built to the same speed standard as this page.
           </p>
 
-          <div className="grid gap-5 sm:grid-cols-3">
-            {BUDGETS.map((b) => (
-              <div key={b.metric} className={`brut p-5 ${b.fill}`}>
-                <div className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em]">
-                  {b.metric}
+          <div className="grid items-start gap-6 md:grid-cols-3">
+            {PACKAGE_ORDER.map((id, i) => {
+              const p = PACKAGES[id];
+              const dark = p.featured;
+              return (
+                <div
+                  key={id}
+                  className={`brut press flex flex-col gap-3 p-5 ${
+                    dark ? "bg-ink text-ground md:-mt-4" : "bg-panel"
+                  }`}
+                >
+                  <span
+                    className={`brut-flat w-fit px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] ${fills[i]}`}
+                  >
+                    {dark ? "Most popular" : p.pages}
+                  </span>
+                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.025em]">
+                    {p.name}
+                  </h3>
+                  <div className="font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
+                    {money(p.price)}
+                  </div>
+                  <div
+                    className={`font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] ${
+                      dark ? "opacity-70" : "text-faint"
+                    }`}
+                  >
+                    {p.tagline}
+                  </div>
+                  <ul
+                    className={`mt-1 flex flex-col gap-2 border-t-[3px] pt-4 text-sm ${
+                      dark ? "border-ground/40" : "border-ink text-mute"
+                    }`}
+                  >
+                    {p.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 inline-block size-2 shrink-0 bg-acid"
+                        />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={`#start-${id}`}
+                    className={`brut-flat mt-3 px-4 py-3 text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      dark
+                        ? "bg-blue text-[var(--on-blue)] hover:bg-flame hover:text-[var(--on-flame)]"
+                        : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
+                    }`}
+                  >
+                    Get the spec sheet
+                  </a>
                 </div>
-                <div className="mt-2 font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
-                  {b.dco}
-                </div>
-                <div className="mt-3 border-t-[3px] border-current/25 pt-2 font-mono text-[0.66rem]">
-                  {b.what}
-                </div>
-                {/* 80%, not 70%: at 0.7 the blend against the flame fill drops
-                    to 4.19:1. 0.8 is the floor that clears all three fills. */}
-                <div className="mt-0.5 font-mono text-[0.66rem] opacity-80">
-                  Google allows {b.google}
-                </div>
-              </div>
-            ))}
+              );
+            })}
+          </div>
+
+          <div className="mt-14">
+            <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
+              Side by side
+            </h3>
+            <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-relaxed text-mute">
+              Everything each package includes, in one place. Need more than fifteen pages or
+              something custom? Book a strategy call below and we&rsquo;ll scope it.
+            </p>
+            <PackageCompare />
           </div>
         </section>
 
@@ -322,88 +370,40 @@ export default function Home() {
 
         <Marquee items={CREED} variant="marquee-rev marquee-fast" className="bg-acid" />
 
-        {/* ---------- PRICING ---------- */}
-        <section id="pricing" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
+        {/* ---------- STANDARD ---------- */}
+        <section id="standard" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
           <SectionHead
             n="03"
-            label="Web development packages"
-            title="Which package is right for you?"
+            label="The standard"
+            title="A claim you can measure is the only kind worth making"
             fill="bg-acid text-[var(--on-acid)]"
           />
 
-          <p className="mb-10 max-w-[62ch] text-sm leading-relaxed text-mute">
-            Flat prices, fixed scope, no surprise invoices. Every package is mobile
-            responsive and built to the same speed standard as this page.
+          <p className="mb-8 max-w-[62ch] text-sm leading-relaxed text-mute">
+            Google&rsquo;s thresholds are the floor, not the target. We budget roughly 30%
+            under each one, so there&rsquo;s headroom for the marketing tag that always
+            arrives late. The numbers at the bottom of this page are this page, measured live.
           </p>
 
-          <div className="grid items-start gap-6 md:grid-cols-3">
-            {PACKAGE_ORDER.map((id, i) => {
-              const p = PACKAGES[id];
-              const dark = p.featured;
-              return (
-                <div
-                  key={id}
-                  className={`brut press flex flex-col gap-3 p-5 ${
-                    dark ? "bg-ink text-ground md:-mt-4" : "bg-panel"
-                  }`}
-                >
-                  <span
-                    className={`brut-flat w-fit px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] ${fills[i]}`}
-                  >
-                    {dark ? "Most popular" : p.pages}
-                  </span>
-                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.025em]">
-                    {p.name}
-                  </h3>
-                  <div className="font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
-                    {money(p.price)}
-                  </div>
-                  <div
-                    className={`font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] ${
-                      dark ? "opacity-70" : "text-faint"
-                    }`}
-                  >
-                    {p.tagline}
-                  </div>
-                  <ul
-                    className={`mt-1 flex flex-col gap-2 border-t-[3px] pt-4 text-sm ${
-                      dark ? "border-ground/40" : "border-ink text-mute"
-                    }`}
-                  >
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 inline-block size-2 shrink-0 bg-acid"
-                        />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={`#start-${id}`}
-                    className={`brut-flat mt-3 px-4 py-3 text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                      dark
-                        ? "bg-blue text-[var(--on-blue)] hover:bg-flame hover:text-[var(--on-flame)]"
-                        : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
-                    }`}
-                  >
-                    Get the spec sheet
-                  </a>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {BUDGETS.map((b) => (
+              <div key={b.metric} className={`brut p-5 ${b.fill}`}>
+                <div className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em]">
+                  {b.metric}
                 </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-14">
-            <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
-              Side by side
-            </h3>
-            <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-relaxed text-mute">
-              Everything each package includes, in one place. Need more than fifteen pages or
-              something custom? Book a strategy call below and we&rsquo;ll scope it.
-            </p>
-            <PackageCompare />
+                <div className="mt-2 font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
+                  {b.dco}
+                </div>
+                <div className="mt-3 border-t-[3px] border-current/25 pt-2 font-mono text-[0.66rem]">
+                  {b.what}
+                </div>
+                {/* 80%, not 70%: at 0.7 the blend against the flame fill drops
+                    to 4.19:1. 0.8 is the floor that clears all three fills. */}
+                <div className="mt-0.5 font-mono text-[0.66rem] opacity-80">
+                  Google allows {b.google}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
