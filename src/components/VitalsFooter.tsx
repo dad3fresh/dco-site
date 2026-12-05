@@ -144,7 +144,7 @@ export default function VitalsFooter() {
       <p className="max-w-[34ch] font-mono text-[0.58rem] leading-relaxed text-faint">
         Measured in your browser, this session. Not our field data — real Core Web Vitals are
         the 75th percentile of real users over 28 days. INP here is the worst interaction
-        you&rsquo;ve triggered so far, so poke at the calculator.
+        you&rsquo;ve triggered so far, so click around the packages.
       </p>
     </div>
   );

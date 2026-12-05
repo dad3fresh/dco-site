@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
     // advertise neither still get JPEG. Order matters — it's a preference list.
     formats: ["image/avif", "image/webp"],
   },
+  // The interest route attaches the spec-sheet PDFs to its email. Files in
+  // public/ are served by the CDN, not bundled into functions, so pull them
+  // into this one function's trace explicitly.
+  outputFileTracingIncludes: {
+    "/api/interest": ["./public/specs/**/*"],
+  },
 };
 
 export default nextConfig;

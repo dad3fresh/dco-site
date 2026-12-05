@@ -1,7 +1,8 @@
 import Image from "next/image";
+import InterestForm from "@/components/InterestForm";
 import PackageCompare from "@/components/PackageCompare";
 import VitalsFooter from "@/components/VitalsFooter";
-import { PACKAGES, PACKAGE_ORDER, money } from "@/lib/pricing";
+import { CONTACT_EMAIL, PACKAGES, PACKAGE_ORDER, money } from "@/lib/pricing";
 
 const BUDGETS = [
   { metric: "LCP", google: "2.5s", dco: "1.8s", what: "Hero render", fill: "bg-blue text-[var(--on-blue)]" },
@@ -134,6 +135,7 @@ export default function Home() {
             ["Standard", "#standard"],
             ["Work", "#work"],
             ["Pricing", "#pricing"],
+            ["Start", "#get-started"],
           ].map(([label, href]) => (
             <a
               key={href}
@@ -379,14 +381,14 @@ export default function Home() {
                     ))}
                   </ul>
                   <a
-                    href={`mailto:hello@douglas-code.com?subject=${encodeURIComponent(p.name + " package")}`}
+                    href={`#start-${id}`}
                     className={`brut-flat mt-3 px-4 py-3 text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
                       dark
                         ? "bg-blue text-[var(--on-blue)] hover:bg-flame hover:text-[var(--on-flame)]"
                         : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
                     }`}
                   >
-                    Start with {p.name}
+                    Get the spec sheet
                   </a>
                 </div>
               );
@@ -399,27 +401,37 @@ export default function Home() {
             </h3>
             <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-relaxed text-mute">
               Everything each package includes, in one place. Need more than fifteen pages or
-              something custom? Email us and we&rsquo;ll scope it.
+              something custom? Book a strategy call below and we&rsquo;ll scope it.
             </p>
             <PackageCompare />
           </div>
         </section>
 
-        {/* ---------- CONTACT ---------- */}
-        <section className="border-b-[3px] border-ink bg-blue px-5 py-20 text-[var(--on-blue)] sm:px-8">
+        {/* ---------- GET STARTED ---------- */}
+        <section
+          id="get-started"
+          className="relative scroll-mt-16 border-b-[3px] border-ink bg-blue px-5 py-20 text-[var(--on-blue)] sm:px-8"
+        >
+          {/* Targets for the package buttons. The form reads the hash and
+              preselects the package; the browser handles the scroll. */}
+          {PACKAGE_ORDER.map((id) => (
+            <span key={id} id={`start-${id}`} className="absolute top-0 scroll-mt-16" />
+          ))}
           <h2 className="max-w-[16ch] font-display text-[clamp(2rem,6vw,4rem)] font-black uppercase leading-[0.92] tracking-[-0.045em] text-balance">
-            Tell us what it has to do
+            Get the spec sheet
           </h2>
-          <p className="mt-5 max-w-[52ch] leading-relaxed opacity-90">
-            Not what it should look like — we&rsquo;ll get there. Start with the decision the
-            site has to produce.
+          <p className="mt-5 mb-10 max-w-[56ch] leading-relaxed opacity-90">
+            Pick a package and we&rsquo;ll email you the full spec sheet straight away: what&rsquo;s
+            included, what we need from you, and how the build runs. Add a Zoom call if
+            you&rsquo;d rather talk it through.
           </p>
-          <a
-            href="mailto:hello@douglas-code.com"
-            className="brut press mt-8 inline-block bg-panel px-6 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-ink"
-          >
-            hello@douglas-code.com
-          </a>
+          <InterestForm />
+          <p className="mt-8 font-mono text-[0.72rem] opacity-90">
+            Rather just email?{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
         </section>
       </main>
 

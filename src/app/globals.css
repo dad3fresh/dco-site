@@ -351,3 +351,25 @@ body {
     transform: scale(1);
   }
 }
+
+/* ─────────────── Spec sheets ───────────────
+ * Paper is always light: a PDF has no colour scheme, and the screen version
+ * should match what gets printed.
+ */
+.sheet {
+  --panel: #ffffff;
+  --ink: #0a0a0a;
+  --mute: #4a4a4a;
+  --faint: #565656;
+  --ground: #e8e4da;
+  --blue: #2b2ae0;
+  --shadow: 6px 6px 0 #0a0a0a;
+  --shadow-sm: 4px 4px 0 #0a0a0a;
+  color: var(--ink);
+}
+
+@media print {
+  html {
+    background: none;
+  }
+}

@@ -106,3 +106,114 @@ export const COMPARE: { feature: string; values: [Cell, Cell, Cell] }[] = [
 ];
 
 export const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+
+/* ── Spec sheets ──────────────────────────────────────────────────────────
+ * One per package. Rendered at /specs/<id> and printed to
+ * public/specs/<file>.pdf by `npm run specs` — rerun that after editing.
+ */
+
+export interface SpecSheet {
+  file: string;
+  bestFor: string;
+  youProvide: string[];
+  process: [string, string][];
+  next: string;
+}
+
+export const SPECS: Record<PackageId, SpecSheet> = {
+  starter: {
+    file: "dco-starter-launch.pdf",
+    bestFor:
+      "You need a clean, credible home on the web, fast: a place to send people that says who you are, what you do and how to reach you.",
+    youProvide: [
+      "Your logo (or just your business name. We'll set it in type)",
+      "Text for each page, or bullet notes we can shape",
+      "3–10 photos of your work, team or space",
+      "The email address the contact form should deliver to",
+      "Links to your social profiles",
+    ],
+    process: [
+      ["Kickoff", "Short intake form. You send the content above."],
+      ["Build", "We design and build your 1–3 pages."],
+      ["Review", "You review a live preview link and send changes."],
+      ["Launch", "We connect it and take it live."],
+    ],
+    next: "Need lead capture, a free domain or more pages? That's Business Growth.",
+  },
+  growth: {
+    file: "dco-business-growth.pdf",
+    bestFor:
+      "You're past the business card stage. The site has to bring in enquiries: clear services, easy ways to get in touch, and found on Google Maps.",
+    youProvide: [
+      "Your logo and any brand colours you already use",
+      "Your list of services, with a line or two on each",
+      "Text for up to 7 pages, or notes we can shape",
+      "Photos of your work, team or space",
+      "Business address and hours (for Google Maps)",
+      "WhatsApp number or chat account to connect",
+      "The domain name you'd like (we'll check it's free)",
+    ],
+    process: [
+      ["Kickoff", "Intake call or form. You send the content above."],
+      ["Design", "Custom layout for your pages, shown as a live preview."],
+      ["Build", "Forms, chat, Maps and speed optimization wired in."],
+      ["Launch", "Domain connected, site live, reputation profiles set up."],
+    ],
+    next: "Want bookings, CRM integration or more pages? That's Premium Conversion.",
+  },
+  premium: {
+    file: "dco-premium-conversion.pdf",
+    bestFor:
+      "The site is a sales channel. Every page is built to turn a visitor into a lead, a booking or a sale, and to hand that lead straight to your CRM.",
+    youProvide: [
+      "Your logo, brand colours and fonts if you have them",
+      "Text for up to 15 pages, or notes we can shape",
+      "The offers each landing page should sell",
+      "Services, durations and availability for bookings",
+      "Access to your CRM or email platform (e.g. HubSpot, Mailchimp)",
+      "Business address, hours and photos",
+      "The domain name you'd like (we'll check it's free)",
+    ],
+    process: [
+      ["Kickoff", "Strategy call: offers, audience, what a lead is worth."],
+      ["Design", "Premium custom design and conversion-focused landing pages."],
+      ["Build", "Booking, CRM/email, speed and security wired in and tested."],
+      ["Launch", "Live, with priority support from day one."],
+    ],
+    next: "More than 15 pages or something custom? We'll scope it with you on a call.",
+  },
+};
+
+/* ── Zoom calls ───────────────────────────────────────────────────────────
+ * The intro call is free so it never blocks a sale. The strategy session is
+ * paid so it filters for serious buyers, and credited so a buyer pays nothing
+ * extra for it.
+ */
+
+export type CallId = "none" | "intro" | "strategy";
+
+export const CALLS: Record<Exclude<CallId, "none">, {
+  name: string;
+  minutes: number;
+  price: number;
+  pitch: string;
+}> = {
+  intro: {
+    name: "Intro call",
+    minutes: 15,
+    price: 0,
+    pitch: "Quick questions, which package fits, timing. No prep needed.",
+  },
+  strategy: {
+    name: "Strategy session",
+    minutes: 45,
+    price: 75,
+    pitch:
+      "We walk through your business, map your pages and leave you with a written plan. Credited in full toward any package booked within 30 days.",
+  },
+};
+
+/** Optional scheduling link (Cal.com / Calendly). Empty = we reply to schedule. */
+export const BOOKING_URL = "";
+
+export const CONTACT_EMAIL = "hello@douglas-code.com";
