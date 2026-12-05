@@ -1,7 +1,7 @@
 import Image from "next/image";
-import PricingCalculator from "@/components/PricingCalculator";
+import PackageCompare from "@/components/PackageCompare";
 import VitalsFooter from "@/components/VitalsFooter";
-import { PACKAGES, money } from "@/lib/pricing";
+import { PACKAGES, PACKAGE_ORDER, money } from "@/lib/pricing";
 
 const BUDGETS = [
   { metric: "LCP", google: "2.5s", dco: "1.8s", what: "Hero render", fill: "bg-blue text-[var(--on-blue)]" },
@@ -10,12 +10,12 @@ const BUDGETS = [
 ];
 
 const TICKER = [
+  "Business websites",
   "Landing pages",
-  "E-commerce",
-  "Design systems",
-  "Dashboards",
-  "Performance rescue",
-  "Headless CMS",
+  "Lead capture",
+  "Booking systems",
+  "Speed optimization",
+  "CRM integration",
 ];
 
 /** Fixed sparkle positions — random placement would differ between renders. */
@@ -195,7 +195,7 @@ export default function Home() {
               href="#pricing"
               className="brut press bg-blue px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)]"
             >
-              Estimate a project
+              See packages
             </a>
             <a
               href="#standard"
@@ -324,40 +324,70 @@ export default function Home() {
         <section id="pricing" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
           <SectionHead
             n="03"
-            label="Three ways to buy"
-            title="Not small, medium and large of the same thing"
+            label="Web development packages"
+            title="Which package is right for you?"
             fill="bg-acid text-[var(--on-acid)]"
           />
 
-          <p className="mb-8 max-w-[62ch] text-sm leading-relaxed text-mute">
-            Each tier solves a structurally different problem. That&rsquo;s what makes the gaps
-            between them defensible.
+          <p className="mb-10 max-w-[62ch] text-sm leading-relaxed text-mute">
+            Flat prices, fixed scope, no surprise invoices. Every package is mobile
+            responsive and built to the same speed standard as this page.
           </p>
 
-          <div className="grid gap-6 sm:grid-cols-3">
-            {(["A", "B", "C"] as const).map((id, i) => {
+          <div className="grid items-start gap-6 md:grid-cols-3">
+            {PACKAGE_ORDER.map((id, i) => {
               const p = PACKAGES[id];
+              const dark = p.featured;
               return (
-                <div key={id} className="brut press flex flex-col gap-3 bg-panel p-5">
+                <div
+                  key={id}
+                  className={`brut press flex flex-col gap-3 p-5 ${
+                    dark ? "bg-ink text-ground md:-mt-4" : "bg-panel"
+                  }`}
+                >
                   <span
                     className={`brut-flat w-fit px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] ${fills[i]}`}
                   >
-                    Package {id}
+                    {dark ? "Most popular" : p.pages}
                   </span>
-                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.025em] sm:min-h-[3.3rem]">
+                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.025em]">
                     {p.name}
                   </h3>
-                  {/* From-price large, ceiling small: the entry number is the
-                      hook, the range is the honesty. */}
-                  <div className="font-display text-5xl font-black tabular-nums tracking-[-0.05em]">
-                    {money(p.base)}
+                  <div className="font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
+                    {money(p.price)}
                   </div>
-                  <div className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-faint">
-                    to {money(p.ceiling)} · {p.weeks}
+                  <div
+                    className={`font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] ${
+                      dark ? "opacity-70" : "text-faint"
+                    }`}
+                  >
+                    {p.tagline}
                   </div>
-                  <p className="mt-1 border-t-[3px] border-ink pt-3 text-sm leading-relaxed text-mute">
-                    {p.focus}
-                  </p>
+                  <ul
+                    className={`mt-1 flex flex-col gap-2 border-t-[3px] pt-4 text-sm ${
+                      dark ? "border-ground/40" : "border-ink text-mute"
+                    }`}
+                  >
+                    {p.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 inline-block size-2 shrink-0 bg-acid"
+                        />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={`mailto:hello@douglas-code.com?subject=${encodeURIComponent(p.name + " package")}`}
+                    className={`brut-flat mt-3 px-4 py-3 text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      dark
+                        ? "bg-blue text-[var(--on-blue)] hover:bg-flame hover:text-[var(--on-flame)]"
+                        : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
+                    }`}
+                  >
+                    Start with {p.name}
+                  </a>
                 </div>
               );
             })}
@@ -365,13 +395,13 @@ export default function Home() {
 
           <div className="mt-14">
             <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
-              Estimate it yourself
+              Side by side
             </h3>
             <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-relaxed text-mute">
-              Real numbers, not a lead-capture form. If your scope pushes past what a package
-              honestly covers, it says so instead of quoting you anyway.
+              Everything each package includes, in one place. Need more than fifteen pages or
+              something custom? Email us and we&rsquo;ll scope it.
             </p>
-            <PricingCalculator />
+            <PackageCompare />
           </div>
         </section>
 

@@ -31,19 +31,17 @@ npx tsc --noEmit  # typecheck
 ```
 src/app/page.tsx              homepage
 src/app/globals.css           design tokens + the brutalist utilities
-src/lib/pricing.ts            the whole pricing model — edit prices here
-src/components/               calculator, live vitals footer
+src/lib/pricing.ts            the three packages — edit prices & features here
+src/components/               package comparison table, live vitals footer
 src/fonts/                    self-hosted woff2 (see below)
 src/app/studies/              design explorations, noindex, kept for reference
 ```
 
 ## Things that will bite you if you don't know them
 
-**Prices live in one file.** `src/lib/pricing.ts`. Each tier has a `base` and a
-`ceiling`; add-ons and scale rates are *percentages of their own tier*, so
-re-pricing a tier updates everything downstream automatically. If you change a
-`base`, check the derived `step` still lands inside the `ceiling` at max scale —
-`(ceiling - base) / (max - included)`.
+**Prices live in one file.** `src/lib/pricing.ts`. Each package has a flat
+`price`, a card `features` list, and a row in `COMPARE` for the side-by-side
+table. Change a package there and the cards and table both follow.
 
 **Fonts are committed, on purpose.** `next/font/google` fetches typefaces at
 *build* time, which made deploys depend on Google being reachable — it failed
