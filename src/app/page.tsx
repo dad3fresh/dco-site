@@ -92,16 +92,18 @@ function SectionHead({
   label,
   title,
   fill,
+  className = "mb-10",
 }: {
   n: string;
   label: string;
   title: string;
   fill: string;
+  className?: string;
 }) {
   return (
     // items-start, not items-end: against a three-line heading a bottom-aligned
     // number drifts beside the last line instead of anchoring the section.
-    <div className="mb-10 flex flex-wrap items-start gap-x-6 gap-y-4">
+    <div className={`flex flex-wrap items-start gap-x-6 gap-y-4 ${className}`}>
       <span
         className={`brut-flat flex size-14 shrink-0 items-center justify-center font-display text-2xl font-black ${fill}`}
       >
@@ -153,13 +155,13 @@ export default function Home() {
 
       <main className="flex-1">
         {/* ---------- HERO ---------- */}
-        <section className="relative overflow-hidden px-5 py-16 sm:px-8 md:py-24">
-          <span className="brut-flat mb-8 inline-block -rotate-2 bg-flame px-3 py-1.5 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[var(--on-flame)]">
+        <section className="relative overflow-hidden px-5 py-8 sm:px-8 md:py-10">
+          <span className="brut-flat mb-5 inline-block -rotate-2 bg-flame px-3 py-1.5 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[var(--on-flame)]">
             Independent web studio · Denver
           </span>
 
           <div className="egg-host">
-            <h1 className="max-w-[15ch] font-display text-[clamp(2.9rem,11vw,9rem)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-balance">
+            <h1 className="max-w-[15ch] font-display text-[clamp(2.4rem,7vw,5rem)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-balance">
               Nothing here is{" "}
               <span className="relative inline-block">
                 {/* tabIndex so the joke is reachable without a mouse. */}
@@ -181,48 +183,56 @@ export default function Home() {
 
             {/* Reserves its line whether or not it's visible — an element that
                 appears on hover would shift the page and dent our own CLS. */}
-            <span className="egg-footnote mt-5 font-mono text-[0.8rem] text-mute">
+            <span className="egg-footnote mt-2 font-mono text-[0.8rem] text-mute">
               * except this bit
             </span>
           </div>
 
-          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-mute">
-            Not one pixel, not one animation, not one line of the stack. Everything you see is
-            load-bearing — which is why it ships fast, stays fast, and does the job you hired
-            it for.
-          </p>
+          {/* Copy and buttons share a row on wide screens: the hero's job is now to
+              hand off to the packages, so it stays short enough to show them. */}
+          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-[52ch] text-[0.95rem] leading-relaxed text-mute">
+              Not one pixel, not one animation, not one line of the stack. Everything you see is
+              load-bearing — which is why it ships fast, stays fast, and does the job you hired
+              it for.
+            </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#pricing"
-              className="brut press bg-blue px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)]"
-            >
-              See packages
-            </a>
-            <a
-              href="#standard"
-              className="brut press bg-panel px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em]"
-            >
-              The standard we hold
-            </a>
+            <div className="flex shrink-0 flex-wrap gap-4">
+              <a
+                href="#pricing"
+                className="brut press bg-blue px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)]"
+              >
+                See packages · from {money(PACKAGES.starter.price)}
+              </a>
+              <a
+                href="#standard"
+                className="brut press bg-panel px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em]"
+              >
+                The standard we hold
+              </a>
+            </div>
           </div>
         </section>
 
         <Marquee items={TICKER} />
 
         {/* ---------- PRICING ---------- */}
-        <section id="pricing" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
-          <SectionHead
-            n="01"
-            label="Web development packages"
-            title="Which package is right for you?"
-            fill="bg-blue text-[var(--on-blue)]"
-          />
-
-          <p className="mb-10 max-w-[62ch] text-sm leading-relaxed text-mute">
-            Flat prices, fixed scope, no surprise invoices. Every package is mobile
-            responsive and built to the same speed standard as this page.
-          </p>
+        <section id="pricing" className="border-b-[3px] border-ink px-5 pt-10 pb-16 sm:px-8">
+          {/* Heading and intro share a row on wide screens so the cards clear
+              the fold on a laptop. */}
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+            <SectionHead
+              n="01"
+              label="Web development packages"
+              title="Which package is right for you?"
+              fill="bg-blue text-[var(--on-blue)]"
+              className="sm:flex-nowrap"
+            />
+            <p className="max-w-[44ch] text-sm leading-relaxed text-mute md:pb-1">
+              Flat prices, fixed scope, no surprise invoices. Every package is mobile
+              responsive and built to the same speed standard as this page.
+            </p>
+          </div>
 
           <div className="grid items-start gap-6 md:grid-cols-3">
             {PACKAGE_ORDER.map((id, i) => {
