@@ -69,10 +69,10 @@ const MORE_WORK = [
     kind: "Own project, landing page",
     href: "https://www.dougiewashere.com",
     host: "dougiewashere.com",
-    image: "/work/dougie-was-here.webp",
-    alt: "Dougie Was Here landing page: Catch me if you can, take a selfie with Dougie, in huge white, pink and cyan type on black.",
+    image: "/work/dougie-was-here-stickers.webp",
+    alt: "Dougie Was Here landing page: the name as a huge white-edged sticker on green, beside five selfies and a Last seen in Denver, CO sticker.",
     summary:
-      "A one-page site for a 60-day trip across Southeast Asia, with a live location, photo uploads and a check-in app to update it from a phone.",
+      "A sticker wall of selfies with the people Dougie meets. Visitors can add their own photo, each one is approved before it shows, and the last-seen location updates from a phone.",
   },
 ];
 
