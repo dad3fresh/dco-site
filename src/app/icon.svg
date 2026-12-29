@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#0a0a0a"/>
-  <text
-    x="16"
-    y="16"
-    text-anchor="middle"
-    dominant-baseline="central"
-    fill="#ffffff"
-    font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
-    font-weight="900"
-    font-size="13"
-    letter-spacing="-0.5"
-  >DCO</text>
-  <rect x="25" y="25" width="5" height="5" fill="#ff5c2b"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#4a49ff" d="M0 0h32v32H0z"/><path fill="#fff" d="M6.42 26V6H15.08Q18.51 6 20.84 7.08Q23.17 8.15 24.37 10.36Q25.58 12.57 25.58 16Q25.58 19.4 24.37 21.62Q23.17 23.85 20.84 24.92Q18.51 26 15.08 26ZM12.85 21.2H14.97Q16.01 21.2 16.78 20.91Q17.56 20.62 18.05 20.07Q18.54 19.52 18.78 18.7Q19.01 17.89 19.01 16.87V15.13Q19.01 14.11 18.78 13.3Q18.54 12.48 18.05 11.93Q17.56 11.38 16.78 11.09Q16.01 10.8 14.97 10.8H12.85Z"/></svg>
