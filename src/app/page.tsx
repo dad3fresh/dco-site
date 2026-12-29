@@ -1,32 +1,28 @@
 import Image from "next/image";
+import DenverClock from "@/components/DenverClock";
 import InterestForm from "@/components/InterestForm";
 import PackageCompare from "@/components/PackageCompare";
+import ScrollReveal from "@/components/ScrollReveal";
+import SpecDownload from "@/components/SpecDownload";
+import SpeedCompare from "@/components/SpeedCompare";
 import VitalsFooter from "@/components/VitalsFooter";
-import { CONTACT_EMAIL, PACKAGES, PACKAGE_ORDER, money } from "@/lib/pricing";
+import { CARE_PLANS, CONTACT_EMAIL, PACKAGES, PACKAGE_ORDER, SPECS, money } from "@/lib/pricing";
+import "./home.css";
 
+/** Our budget against Google's threshold. `share` is ours as a fraction of theirs. */
 const BUDGETS = [
-  { metric: "LCP", google: "2.5s", dco: "1.8s", what: "Hero render", fill: "bg-blue text-[var(--on-blue)]" },
-  { metric: "INP", google: "200ms", dco: "130ms", what: "Responsiveness", fill: "bg-flame text-[var(--on-flame)]" },
-  { metric: "CLS", google: "0.1", dco: "0.05", what: "Visual stability", fill: "bg-acid text-[var(--on-acid)]" },
+  { metric: "LCP", google: "2.5s", dco: "1.8s", what: "Hero render", share: 1.8 / 2.5 },
+  { metric: "INP", google: "200ms", dco: "130ms", what: "Responsiveness", share: 130 / 200 },
+  { metric: "CLS", google: "0.1", dco: "0.05", what: "Visual stability", share: 0.05 / 0.1 },
 ];
 
-const TICKER = [
+const SERVICES = [
   "Business websites",
   "Landing pages",
   "Lead capture",
   "Booking systems",
   "Speed optimization",
   "CRM integration",
-];
-
-/** Fixed sparkle positions — random placement would differ between renders. */
-const SPARKS = [
-  { top: "-8%", left: "5%", delay: "0ms" },
-  { top: "60%", left: "-2%", delay: "220ms" },
-  { top: "-12%", left: "43%", delay: "440ms" },
-  { top: "76%", left: "37%", delay: "660ms" },
-  { top: "2%", left: "83%", delay: "300ms" },
-  { top: "68%", left: "95%", delay: "540ms" },
 ];
 
 const CREED = [
@@ -40,421 +36,449 @@ const CREED = [
 
 const WORK = {
   name: "Mile High Above Everybody",
-  sector: "Denver streetwear",
+  sector: "Denver streetwear, my own label",
   scope: "Storefront design & build",
   year: "2026",
   href: "https://www.milehighabove.com",
   host: "milehighabove.com",
   image: "/work/mile-high-above.webp",
-  alt: "Mile High Above Everybody storefront: the Sunday and Crush limited-drop tees in a two-column product grid, each with a limited-window badge and an add-to-cart control.",
+  alt: "Mile High Above Everybody storefront: the Mile High Classic Tee, $30, front and centre in a stacked product carousel, with shop categories above and the brand name set huge behind it.",
   summary:
-    "A custom storefront for a Denver streetwear label — not a platform theme. The signature line stays constant while limited drops rotate through, so the merchandising had to carry scarcity without countdown gimmicks.",
+    "A custom storefront for a Denver streetwear label, not a platform theme. The signature line stays constant while limited drops rotate through, so the merchandising had to carry scarcity without countdown gimmicks.",
   detail: [
     ["Build", "Custom storefront, deployed on Vercel"],
-    ["Commerce", "Printful fulfilment, size-variant quick add"],
+    ["Commerce", "Printful fulfillment, size-variant quick add"],
     ["Merch", "Signature collection plus rotating drops"],
   ] as const,
 };
 
-/** Doubled track — the second copy is what makes the loop seamless. */
-function Marquee({
-  items,
-  className = "",
-  variant = "",
-}: {
-  items: string[];
-  className?: string;
-  variant?: string;
-}) {
-  return (
-    <div className={`overflow-hidden border-y-[3px] border-ink ${className} ${variant}`}>
-      <div className="marquee-track">
-        {[0, 1].map((copy) => (
-          <div key={copy} aria-hidden={copy === 1} className="flex shrink-0">
-            {items.map((t) => (
-              <span
-                key={t}
-                className="flex items-center gap-4 px-6 py-3 font-display text-sm font-extrabold uppercase tracking-[-0.01em] whitespace-nowrap"
-              >
-                {t}
-                <span className="inline-block size-2 shrink-0 bg-flame" />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+/** Real builds, live now. Each says whose it is, because all three are ours. */
+const MORE_WORK = [
+  {
+    name: "Dougie Was Here",
+    kind: "Own project, landing page",
+    href: "https://www.dougiewashere.com",
+    host: "dougiewashere.com",
+    image: "/work/dougie-was-here.webp",
+    alt: "Dougie Was Here landing page: Catch me if you can, take a selfie with Dougie, in huge white, pink and cyan type on black.",
+    summary:
+      "A one-page site for a 60-day trip across Southeast Asia, with a live location, photo uploads and a check-in app to update it from a phone.",
+  },
+  {
+    name: "ReelDrop",
+    kind: "Own product, web app",
+    href: "https://www.thereeldrop.com",
+    host: "thereeldrop.com",
+    image: "/work/reeldrop.webp",
+    alt: "ReelDrop sign-in screen: Turn saved travel reels into your own mapped passport.",
+    summary:
+      "A web app that turns saved travel reels into a private map of places, with accounts, a database and location lookup behind it.",
+  },
+];
 
-function SectionHead({
-  n,
-  label,
-  title,
-  fill,
-  className = "mb-10",
-}: {
-  n: string;
-  label: string;
-  title: string;
-  fill: string;
-  className?: string;
-}) {
-  return (
-    // items-start, not items-end: against a three-line heading a bottom-aligned
-    // number drifts beside the last line instead of anchoring the section.
-    <div className={`flex flex-wrap items-start gap-x-6 gap-y-4 ${className}`}>
-      <span
-        className={`brut-flat flex size-14 shrink-0 items-center justify-center font-display text-2xl font-black ${fill}`}
-      >
-        {n}
-      </span>
-      <div>
-        <span className="block font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-mute">
-          {label}
-        </span>
-        <h2 className="mt-1 max-w-[22ch] font-display text-[clamp(1.9rem,5vw,3.4rem)] font-black uppercase leading-[0.94] tracking-[-0.04em] text-balance">
-          {title}
-        </h2>
-      </div>
-    </div>
-  );
-}
+const FAQ: [string, string][] = [
+  [
+    "Who owns the site?",
+    "You do. Once the package is paid for, the code, the content and the domain are yours, and you can take them anywhere.",
+  ],
+  [
+    "What if I hate it?",
+    "You'll know before anyone else sees it. You get a live preview link, you tell us what's wrong, and we change it. Nothing launches until you approve it.",
+  ],
+  [
+    "How do revisions work?",
+    "Look over the preview and send your changes. Changes inside the package are part of the flat price. If you want something outside it, you get a price first and decide.",
+  ],
+  [
+    "Where is it hosted, and what does that cost?",
+    `Pick a care plan and we host it, from ${money(CARE_PLANS[0].price)} a month. Or host it yourself: we'll hand it over ready to deploy.`,
+  ],
+  [
+    "How long does it take?",
+    `${PACKAGE_ORDER.map((id) => `${PACKAGES[id].name}: ${PACKAGES[id].delivery}`).join(". ")}. The clock starts once we have your content, and the spec sheet lists exactly what to send.`,
+  ],
+];
+
+const NAV = [
+  ["Pricing", "#pricing"],
+  ["Work", "#work"],
+  ["FAQ", "#faq"],
+  ["Start", "#get-started"],
+] as const;
 
 export default function Home() {
-  const fills = [
-    "bg-blue text-[var(--on-blue)]",
-    "bg-flame text-[var(--on-flame)]",
-    "bg-acid text-[var(--on-acid)]",
-  ];
-
   return (
-    <>
-      <header className="sticky top-0 z-50 flex items-center justify-between border-b-[3px] border-ink bg-panel px-5 py-3 sm:px-8">
-        <span className="font-display text-2xl font-black tracking-[-0.05em]">DCO</span>
-        <nav className="flex items-center gap-2 sm:gap-3">
-          {[
-            ["Pricing", "#pricing"],
-            ["Work", "#work"],
-            ["Standard", "#standard"],
-            ["Start", "#get-started"],
-          ].map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              className="px-2 py-1 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-mute transition-colors hover:bg-ink hover:text-panel"
-            >
-              {label}
-            </a>
-          ))}
-          <span className="brut-flat ml-1 hidden bg-acid px-2 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[var(--on-acid)] sm:inline-block">
-            Taking work
-          </span>
-        </nav>
+    <div className="home">
+      <ScrollReveal />
+      <header className="nav">
+        <div className="container nav-inner">
+          <p className="brand">
+            <span className="wordmark">DCO</span>
+            <span className="brand-line">Independent web studio, Denver</span>
+          </p>
+          <nav aria-label="Sections" className="nav-links">
+            {NAV.map(([label, href]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
+            <span className="status">Taking work</span>
+          </nav>
+        </div>
       </header>
 
       <main className="flex-1">
-        {/* ---------- HERO ---------- */}
-        <section className="relative overflow-hidden px-5 py-8 sm:px-8 md:py-10">
-          <span className="brut-flat mb-5 inline-block -rotate-2 bg-flame px-3 py-1.5 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[var(--on-flame)]">
-            Independent web studio · Denver
-          </span>
+        {/* ---------- HERO: the headline edge to edge, then the three prices ---------- */}
+        <section className="hero">
+          <div className="corners">
+            <span>Denver, CO</span>
+            <span>Est. 2026</span>
+            <DenverClock />
+          </div>
 
           <div className="egg-host">
-            <h1 className="max-w-[15ch] font-display text-[clamp(2.4rem,7vw,5rem)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-balance">
-              Nothing here is{" "}
-              <span className="relative inline-block">
-                {/* tabIndex so the joke is reachable without a mouse. */}
-                <span tabIndex={0} className="egg-word">
-                  decorative
-                </span>
-                <span className="egg-sparkles" aria-hidden="true">
-                  {SPARKS.map((s) => (
-                    <span
-                      key={`${s.left}${s.top}`}
-                      style={{ top: s.top, left: s.left, animationDelay: s.delay }}
-                    >
-                      ✦
-                    </span>
-                  ))}
+            <h1>
+              <span className="hero-line">Nothing here</span>{" "}
+              <span className="hero-line">
+                is{" "}
+                <span className="egg" data-word="decorative">
+                  {/* tabIndex so the joke is reachable without a mouse. */}
+                  <span tabIndex={0} className="egg-word">
+                    decorative
+                  </span>
                 </span>
               </span>
             </h1>
-
-            {/* Reserves its line whether or not it's visible — an element that
-                appears on hover would shift the page and dent our own CLS. */}
-            <span className="egg-footnote mt-2 font-mono text-[0.8rem] text-mute">
-              * except this bit
-            </span>
           </div>
 
-          {/* Copy and buttons share a row on wide screens: the hero's job is now to
-              hand off to the packages, so it stays short enough to show them. */}
-          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-[52ch] text-[0.95rem] leading-relaxed text-mute">
-              Not one pixel, not one animation, not one line of the stack. Everything you see is
-              load-bearing — which is why it ships fast, stays fast, and does the job you hired
-              it for.
-            </p>
-
-            <div className="flex shrink-0 flex-wrap gap-4">
-              <a
-                href="#pricing"
-                className="brut press bg-blue px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)]"
-              >
-                See packages · from {money(PACKAGES.starter.price)}
-              </a>
-              <a
-                href="#standard"
-                className="brut press bg-panel px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em]"
-              >
-                The standard we hold
-              </a>
+          <div className="container hero-grid">
+            <div className="hero-text">
+              <p className="lead">
+                Everything you see is load-bearing, which is why it ships fast, stays fast,
+                and does the job you hired it for.
+              </p>
+              <div className="actions">
+                <a href="#pricing" className="btn btn-primary">
+                  See packages from {money(PACKAGES.starter.price)}
+                </a>
+                <p className="egg-footnote">* except this bit</p>
+              </div>
             </div>
+
+            <figure className="ladder">
+              <ol>
+                {PACKAGE_ORDER.map((id) => {
+                  const p = PACKAGES[id];
+                  return (
+                    <li key={id} className={p.featured ? "is-featured" : undefined}>
+                      <a href={`#package-${id}`}>
+                        <span className="ladder-name">{p.name}</span>
+                        <span className="ladder-price">{money(p.price)}</span>
+                        <span className="ladder-meta">
+                          {p.pages}, {p.delivery}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+              <figcaption>Flat prices, fixed scope, no surprise invoices.</figcaption>
+            </figure>
           </div>
         </section>
 
-        <Marquee items={TICKER} />
+        {/* ---------- PROOF: this page, measured, right under the claim ---------- */}
+        <section id="proof" className="proof">
+          <div className="container proof-grid">
+            <div className="proof-live">
+              <h2>This page, measured live</h2>
+              <VitalsFooter note={false} />
+              <p className="proof-note">
+                Your browser, this visit. Green means it met our budget, which is tighter than
+                Google&rsquo;s.
+              </p>
+            </div>
+            <SpeedCompare />
+          </div>
+        </section>
+
+        {/* ---------- WHAT WE BUILD ---------- */}
+        <section className="services" aria-labelledby="services-head">
+          <div className="container">
+            <h2 id="services-head" className="visually-hidden">
+              What we build
+            </h2>
+            <ul className="services-list">
+              {SERVICES.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* ---------- PRICING ---------- */}
-        <section id="pricing" className="border-b-[3px] border-ink px-5 pt-10 pb-16 sm:px-8">
-          {/* Heading and intro share a row on wide screens so the cards clear
-              the fold on a laptop. */}
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <SectionHead
-              n="01"
-              label="Web development packages"
-              title="Which package is right for you?"
-              fill="bg-blue text-[var(--on-blue)]"
-              className="sm:flex-nowrap"
-            />
-            <p className="max-w-[44ch] text-sm leading-relaxed text-mute md:pb-1">
-              Flat prices, fixed scope, no surprise invoices. Every package is mobile
-              responsive and built to the same speed standard as this page.
-            </p>
-          </div>
+        <section id="pricing" className="pricing">
+          <div className="container">
+            <div className="head-split">
+              <h2 data-reveal>Which package is right for you?</h2>
+              <p className="lead">
+                Web development packages at flat prices, fixed scope. Every package is mobile
+                responsive and built to the same speed standard as this page.
+              </p>
+            </div>
 
-          <div className="grid items-start gap-6 md:grid-cols-3">
-            {PACKAGE_ORDER.map((id, i) => {
-              const p = PACKAGES[id];
-              const dark = p.featured;
-              return (
-                <div
-                  key={id}
-                  className={`brut press flex flex-col gap-3 p-5 ${
-                    dark ? "bg-ink text-ground md:-mt-4" : "bg-panel"
-                  }`}
-                >
-                  <span
-                    className={`brut-flat w-fit px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] ${fills[i]}`}
-                  >
-                    {dark ? "Most popular" : p.pages}
-                  </span>
-                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.025em]">
-                    {p.name}
-                  </h3>
-                  <div className="font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
-                    {money(p.price)}
-                  </div>
-                  <div
-                    className={`font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] ${
-                      dark ? "opacity-70" : "text-faint"
-                    }`}
-                  >
-                    {p.tagline}
-                  </div>
-                  <ul
-                    className={`mt-1 flex flex-col gap-2 border-t-[3px] pt-4 text-sm ${
-                      dark ? "border-ground/40" : "border-ink text-mute"
-                    }`}
-                  >
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 inline-block size-2 shrink-0 bg-acid"
-                        />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={`#start-${id}`}
-                    className={`brut-flat mt-3 px-4 py-3 text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                      dark
-                        ? "bg-blue text-[var(--on-blue)] hover:bg-flame hover:text-[var(--on-flame)]"
-                        : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
-                    }`}
-                  >
-                    Get the spec sheet
-                  </a>
-                </div>
-              );
-            })}
-          </div>
+            <div className="packages">
+              {PACKAGE_ORDER.map((id) => {
+                const p = PACKAGES[id];
+                return (
+                  <article key={id} id={`package-${id}`} className={`package${p.featured ? " is-featured" : ""}`}>
+                    <p className="package-pages">{p.featured ? "Most popular" : p.pages}</p>
+                    <h3>{p.name}</h3>
+                    <p className="package-price">{money(p.price)}</p>
+                    <p className="package-tagline">{p.tagline}</p>
+                    <ul className="package-features">
+                      {p.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    <SpecDownload id={id} />
+                  </article>
+                );
+              })}
+            </div>
 
-          <div className="mt-14">
-            <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
-              Side by side
-            </h3>
-            <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-relaxed text-mute">
-              Everything each package includes, in one place. Need more than fifteen pages or
-              something custom? Book a strategy call below and we&rsquo;ll scope it.
-            </p>
-            <PackageCompare />
+            <div className="compare">
+              <h3>Side by side</h3>
+              <p>
+                Everything each package includes, in one place. Need more than fifteen pages or
+                something custom? Book a strategy call below and we&rsquo;ll scope it.
+              </p>
+              <PackageCompare />
+            </div>
+
+            <div className="care">
+              <div className="care-text">
+                <h3>After launch: a care plan</h3>
+                <p>
+                  Optional, month to month. We host the site, keep it updated and make the small
+                  edits, so you don&rsquo;t have to think about it.
+                </p>
+              </div>
+              <ul className="care-plans">
+                {CARE_PLANS.map((c) => (
+                  <li key={c.id}>
+                    <h4>{c.name}</h4>
+                    <p className="care-price">
+                      {money(c.price)}
+                      <span>/mo</span>
+                    </p>
+                    <p>{c.pitch}</p>
+                    <ul>
+                      {c.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* ---------- WORK ---------- */}
-        <section id="work" className="border-b-[3px] border-ink bg-sunken px-5 py-16 sm:px-8">
-          <SectionHead
-            n="02"
-            label="Selected work"
-            title="Craft, shown plainly"
-            fill="bg-flame text-[var(--on-flame)]"
-          />
-
-          <article className="brut bg-panel">
-            <a href={WORK.href} target="_blank" rel="noreferrer noopener" className="block">
+        <section id="work" className="work">
+          <div className="container work-grid">
+            <a href={WORK.href} target="_blank" rel="noreferrer noopener" className="work-shot">
               <Image
                 src={WORK.image}
                 alt={WORK.alt}
-                width={1400}
-                height={1050}
-                sizes="(max-width: 768px) 100vw, 1000px"
-                className="w-full border-b-[3px] border-ink"
+                width={1600}
+                height={1000}
+                sizes="(max-width: 960px) 100vw, 800px"
               />
             </a>
 
-            <div className="grid md:grid-cols-[minmax(0,1fr)_18rem]">
-              <div className="flex flex-col gap-3 border-b-[3px] border-ink p-5 md:border-r-[3px] md:border-b-0">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                  <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
-                    {WORK.name}
-                  </h3>
-                  <a
-                    href={WORK.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="brut-flat bg-blue px-2 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-[var(--on-blue)]"
-                  >
-                    {WORK.host} ↗
-                  </a>
-                </div>
-                <p className="max-w-[58ch] text-sm leading-relaxed text-mute">{WORK.summary}</p>
-              </div>
-
-              <dl className="flex flex-col justify-center gap-2 p-5">
+            <div className="work-text">
+              <h2 data-reveal>Craft, shown plainly</h2>
+              <h3>{WORK.name}</h3>
+              <p>{WORK.summary}</p>
+              <dl className="facts">
                 {[
                   ["Sector", WORK.sector],
                   ["Scope", WORK.scope],
                   ["Year", WORK.year],
+                  ...WORK.detail,
                 ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4">
-                    <dt className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-faint">
-                      {k}
-                    </dt>
-                    <dd className="text-right font-mono text-[0.72rem] font-semibold">{v}</dd>
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
                   </div>
                 ))}
               </dl>
+              <a href={WORK.href} target="_blank" rel="noreferrer noopener" className="text-link">
+                Visit {WORK.host}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </div>
+          </div>
 
-            <ul className="grid border-t-[3px] border-ink sm:grid-cols-3">
-              {WORK.detail.map(([k, v], i) => (
-                <li
-                  key={k}
-                  className="border-b-[3px] border-ink p-4 last:border-b-0 sm:border-r-[3px] sm:border-b-0 sm:last:border-r-0"
-                >
-                  <span
-                    className={`brut-flat mb-2 inline-block px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] ${fills[i]}`}
-                  >
-                    {k}
+          <ul className="container more-work">
+            {MORE_WORK.map((w) => (
+              <li key={w.name}>
+                <a href={w.href} target="_blank" rel="noreferrer noopener" className="work-shot">
+                  <Image
+                    src={w.image}
+                    alt={w.alt}
+                    width={1280}
+                    height={796}
+                    sizes="(max-width: 960px) 100vw, 640px"
+                  />
+                </a>
+                <h3>{w.name}</h3>
+                <p className="more-kind">{w.kind}</p>
+                <p>{w.summary}</p>
+                <a href={w.href} target="_blank" rel="noreferrer noopener" className="text-link">
+                  Visit {w.host}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------- FOUNDER ---------- */}
+        <section id="about" className="founder">
+          <div className="container founder-grid">
+            <Image
+              src="/douglas-ries.webp"
+              alt="Douglas Ries, grinning wide-eyed at the camera in a red cap and red hoodie."
+              width={960}
+              height={960}
+              sizes="(max-width: 960px) 100vw, 480px"
+              className="founder-photo"
+            />
+            <div className="founder-text">
+              <h2 data-reveal>Built by Douglas Ries</h2>
+              <p className="lead">
+                DCO is me. I design it, I build it, and I&rsquo;m the one who answers when you
+                email.
+              </p>
+              <blockquote>
+                <p>
+                  Mile High Above is my own label. I built its store to the same standard I&rsquo;d
+                  build yours, and I live with the result every day.
+                </p>
+                <footer>
+                  Douglas Ries, owner of Mile High Above Everybody. Yes, that&rsquo;s also me.
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- CREED ---------- */}
+        <section className="creed" aria-labelledby="creed-head">
+          <div className="container">
+            <h2 id="creed-head" className="visually-hidden">
+              What you won&rsquo;t get
+            </h2>
+            <ul className="creed-list">
+              {CREED.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------- STANDARD ---------- */}
+        <section id="standard" className="standard">
+          <div className="container">
+            <h2 data-reveal className="display-s">A claim you can measure is the only kind worth making</h2>
+            <p className="lead standard-lead">
+              Google&rsquo;s thresholds are the floor, not the target. We budget roughly 30%
+              under each one, so there&rsquo;s headroom for the marketing tag that always
+              arrives late. The numbers under the headline are this page, measured live.
+            </p>
+
+            <ul className="budgets">
+              {BUDGETS.map((b) => (
+                <li key={b.metric} className="budget">
+                  <span className="budget-metric">
+                    {b.metric}, {b.what.toLowerCase()}
                   </span>
-                  <span className="block text-sm text-mute">{v}</span>
+                  <span className="budget-value">{b.dco}</span>
+                  <span className="budget-bar" aria-hidden="true">
+                    <span style={{ inlineSize: `${Math.round(b.share * 100)}%` }} />
+                  </span>
+                  <span className="budget-google">Google allows {b.google}</span>
                 </li>
               ))}
             </ul>
-          </article>
+          </div>
         </section>
 
-        <Marquee items={CREED} variant="marquee-rev marquee-fast" className="bg-acid" />
-
-        {/* ---------- STANDARD ---------- */}
-        <section id="standard" className="border-b-[3px] border-ink px-5 py-16 sm:px-8">
-          <SectionHead
-            n="03"
-            label="The standard"
-            title="A claim you can measure is the only kind worth making"
-            fill="bg-acid text-[var(--on-acid)]"
-          />
-
-          <p className="mb-8 max-w-[62ch] text-sm leading-relaxed text-mute">
-            Google&rsquo;s thresholds are the floor, not the target. We budget roughly 30%
-            under each one, so there&rsquo;s headroom for the marketing tag that always
-            arrives late. The numbers at the bottom of this page are this page, measured live.
-          </p>
-
-          <div className="grid gap-5 sm:grid-cols-3">
-            {BUDGETS.map((b) => (
-              <div key={b.metric} className={`brut p-5 ${b.fill}`}>
-                <div className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em]">
-                  {b.metric}
-                </div>
-                <div className="mt-2 font-display text-6xl font-black tabular-nums tracking-[-0.05em]">
-                  {b.dco}
-                </div>
-                <div className="mt-3 border-t-[3px] border-current/25 pt-2 font-mono text-[0.66rem]">
-                  {b.what}
-                </div>
-                {/* 80%, not 70%: at 0.7 the blend against the flame fill drops
-                    to 4.19:1. 0.8 is the floor that clears all three fills. */}
-                <div className="mt-0.5 font-mono text-[0.66rem] opacity-80">
-                  Google allows {b.google}
-                </div>
-              </div>
-            ))}
+        {/* ---------- FAQ: native details, no JS ---------- */}
+        <section id="faq" className="faq">
+          <div className="container faq-grid">
+            <h2 data-reveal>Before you ask</h2>
+            <div className="faq-list">
+              {FAQ.map(([q, a]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* ---------- GET STARTED ---------- */}
-        <section
-          id="get-started"
-          className="relative scroll-mt-16 border-b-[3px] border-ink bg-blue px-5 py-20 text-[var(--on-blue)] sm:px-8"
-        >
+        <section id="get-started" className="start">
           {/* Targets for the package buttons. The form reads the hash and
               preselects the package; the browser handles the scroll. */}
           {PACKAGE_ORDER.map((id) => (
-            <span key={id} id={`start-${id}`} className="absolute top-0 scroll-mt-16" />
+            <span key={id} id={`start-${id}`} className="start-anchor" />
           ))}
-          <h2 className="max-w-[16ch] font-display text-[clamp(2rem,6vw,4rem)] font-black uppercase leading-[0.92] tracking-[-0.045em] text-balance">
-            Get the spec sheet
-          </h2>
-          <p className="mt-5 mb-10 max-w-[56ch] leading-relaxed opacity-90">
-            Pick a package and we&rsquo;ll email you the full spec sheet straight away: what&rsquo;s
-            included, what we need from you, and how the build runs. Add a Zoom call if
-            you&rsquo;d rather talk it through.
-          </p>
-          <InterestForm />
-          <p className="mt-8 font-mono text-[0.72rem] opacity-90">
-            Rather just email?{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
-              {CONTACT_EMAIL}
-            </a>
-          </p>
+          <div className="container start-grid">
+            <div className="start-text">
+              <h2 data-reveal>Take the spec sheet</h2>
+              <div className="start-take">
+                <p className="lead">
+                  What&rsquo;s included, what we need from you, and how the build runs. Download
+                  it now, no email needed.
+                </p>
+                <ul>
+                  {PACKAGE_ORDER.map((id) => (
+                    <li key={id}>
+                      <a href={`/specs/${SPECS[id].file}`} download>
+                        {PACKAGES[id].name} (PDF)
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  Want a copy by email, or a Zoom call? Use the form.
+                </p>
+              </div>
+              <p className="start-email">
+                Rather just email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </p>
+            </div>
+            <InterestForm />
+          </div>
         </section>
       </main>
 
-      <footer className="flex flex-col gap-6 px-5 py-12 sm:px-8">
-        <span className="brut-flat w-fit bg-ink px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-ground">
-          This page, measured live
-        </span>
-        <VitalsFooter />
-        <div className="flex flex-wrap justify-between gap-4 border-t-[3px] border-ink pt-5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-faint">
-          <span>DCO — Denver</span>
-          <span>Nothing here is decorative</span>
+      <footer className="footer">
+        <div className="container">
+          <h2 className="footer-head">This page, measured live</h2>
+          <VitalsFooter />
+          <div className="colophon">
+            <span>DCO, Denver</span>
+            <span>Nothing here is decorative</span>
+          </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

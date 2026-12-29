@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Counter",
+  "theme": "brand",
+  "axes": "light/display-heavy/chromatic-blue",
+  "hero": "Counter",
+  "nav": "slab",
+  "footer": "statement",
+  "imagery": "product screenshot",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "dco-brand-counter-ladder",
+  "sections": [
+   "hero",
+   "services band",
+   "pricing grid+table",
+   "work split",
+   "creed band",
+   "figures",
+   "form band",
+   "footer"
+  ],
+  "signature": "the three flat prices as the hero offer",
+  "waived": [
+   "7b",
+   "72",
+   "23"
+  ],
+  "prompt": "web studio selling three flat-price website packages to small businesses",
+  "date": "2026-12-09"
+ }
+]

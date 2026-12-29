@@ -3,12 +3,12 @@ import { COMPARE, PACKAGES, PACKAGE_ORDER, money } from "@/lib/pricing";
 function Value({ v }: { v: boolean | string }) {
   if (v === true)
     return (
-      <span aria-label="Included" className="inline-block size-3 bg-acid outline-[3px] outline-ink" />
+      <span role="img" aria-label="Included" className="inline-block size-3 bg-acid outline-[3px] outline-ink" />
     );
   if (v === false)
     return (
-      <span aria-label="Not included" className="text-faint">
-        —
+      <span className="text-faint">
+        No
       </span>
     );
   return <span className="font-semibold text-ink">{v}</span>;
@@ -18,12 +18,12 @@ function Value({ v }: { v: boolean | string }) {
 export default function PackageCompare() {
   return (
     <div className="overflow-x-auto border-[3px] border-ink">
-      <table className="w-full min-w-[36rem] border-collapse font-mono text-[0.72rem]">
+      <table className="w-full min-w-[36rem] border-collapse text-sm">
         <thead>
           <tr className="bg-sunken">
             <th
               scope="col"
-              className="border-b-[3px] border-ink p-3 text-left text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-faint"
+              className="border-b-[3px] border-ink p-3 text-left text-sm font-semibold text-mute"
             >
               Feature
             </th>
@@ -37,7 +37,7 @@ export default function PackageCompare() {
                     p.featured ? "bg-blue text-[var(--on-blue)]" : ""
                   }`}
                 >
-                  <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.1em]">
+                  <span className="block text-sm font-semibold">
                     {p.name}
                   </span>
                   <span className="mt-1 block font-display text-2xl font-black tracking-[-0.04em] tabular-nums">

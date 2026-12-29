@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   CALLS,
+  CARE_PLANS,
   CONTACT_EMAIL,
   PACKAGES,
   PACKAGE_ORDER,
@@ -37,11 +38,8 @@ export async function generateMetadata({
   };
 }
 
-const FILLS = [
-  "bg-blue text-[var(--on-blue)]",
-  "bg-flame text-[var(--on-flame)]",
-  "bg-acid text-[var(--on-acid)]",
-];
+/** One accent across every sheet, same as the site. */
+const FILL = "bg-blue text-[var(--on-blue)]";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
@@ -60,7 +58,6 @@ export default async function SpecSheetPage({
   const p = PACKAGES[id as PackageId];
   if (!p) notFound();
   const s = SPECS[p.id];
-  const fill = FILLS[PACKAGE_ORDER.indexOf(p.id)];
 
   return (
     <main className="sheet flex flex-1 flex-col items-center gap-6 px-4 py-10 print:p-0">
@@ -76,17 +73,17 @@ export default async function SpecSheetPage({
       </a>
 
       <article className="brut flex h-[11in] w-[8.5in] flex-col bg-panel text-ink print:border-0 print:shadow-none">
-        <header className="flex items-center justify-between border-b-[3px] border-ink px-[0.5in] py-4">
+        <header className="flex items-center justify-between border-b-[3px] border-ink px-[0.5in] py-3">
           <span className="font-display text-2xl font-black tracking-[-0.05em]">DCO</span>
           <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-faint">
             Web development · Package spec sheet
           </span>
         </header>
 
-        <section className="grid grid-cols-[1fr_auto] items-end gap-6 border-b-[3px] border-ink px-[0.5in] py-4">
+        <section className="grid grid-cols-[1fr_auto] items-end gap-6 border-b-[3px] border-ink px-[0.5in] py-3">
           <div>
             <span
-              className={`brut-flat inline-block px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] ${fill}`}
+              className={`brut-flat inline-block px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] ${FILL}`}
             >
               {p.pages} · {p.delivery} delivery
             </span>
@@ -97,7 +94,7 @@ export default async function SpecSheetPage({
               {s.bestFor}
             </p>
           </div>
-          <div className={`brut-sm px-5 py-4 text-right ${fill}`}>
+          <div className={`brut-sm px-5 py-4 text-right ${FILL}`}>
             <div className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.16em] opacity-80">
               Flat price
             </div>
@@ -108,18 +105,18 @@ export default async function SpecSheetPage({
         </section>
 
         <section className="grid grid-cols-2 border-b-[3px] border-ink">
-          <div className="border-r-[3px] border-ink px-[0.5in] py-4 pr-6">
+          <div className="border-r-[3px] border-ink px-[0.5in] py-3 pr-6">
             <Label>What&rsquo;s included</Label>
             <ul className="flex flex-col gap-1 text-[0.76rem] leading-snug">
               {p.features.map((f) => (
                 <li key={f} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-1 size-2 shrink-0 bg-acid" />
+                  <span aria-hidden="true" className="mt-1 size-2 shrink-0 bg-blue" />
                   {f}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="py-4 pr-[0.5in] pl-6">
+          <div className="py-3 pr-[0.5in] pl-6">
             <Label>What we&rsquo;ll need from you</Label>
             <ul className="flex flex-col gap-1 text-[0.76rem] leading-snug text-mute">
               {s.youProvide.map((f) => (
@@ -135,7 +132,7 @@ export default async function SpecSheetPage({
           </div>
         </section>
 
-        <section className="border-b-[3px] border-ink px-[0.5in] py-4">
+        <section className="border-b-[3px] border-ink px-[0.5in] py-3">
           <Label>How it runs</Label>
           <ol className="grid grid-cols-4 border-[3px] border-ink">
             {s.process.map(([step, what], i) => (
@@ -152,7 +149,7 @@ export default async function SpecSheetPage({
           </ol>
         </section>
 
-        <section className="flex-1 px-[0.5in] py-4">
+        <section className="flex-1 px-[0.5in] py-3">
           <Label>Want to talk it through first? Book a Zoom call</Label>
           <div className="grid grid-cols-2 gap-4">
             {Object.values(CALLS).map((c) => (
@@ -169,12 +166,15 @@ export default async function SpecSheetPage({
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[0.76rem] leading-relaxed text-mute">{s.next}</p>
+          <p className="mt-3 text-[0.72rem] leading-snug text-mute">
+            {s.next} After launch, an optional care plan from {money(CARE_PLANS[0].price)} a month covers
+            hosting, updates and small edits.
+          </p>
         </section>
 
-        <footer className="flex items-center justify-between bg-ink px-[0.5in] py-4 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-ground">
+        <footer className="flex items-center justify-between bg-ink px-[0.5in] py-3 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-ground">
           <span>Ready to start? Email us</span>
-          <span className="bg-acid px-2 py-1 text-[var(--on-acid)] normal-case tracking-normal">
+          <span className="bg-blue px-2 py-1 text-[var(--on-blue)] normal-case tracking-normal">
             {CONTACT_EMAIL}
           </span>
         </footer>

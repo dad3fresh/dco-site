@@ -31,8 +31,9 @@ npx tsc --noEmit  # typecheck
 ```
 src/app/page.tsx              homepage
 src/app/globals.css           design tokens + the brutalist utilities
-src/lib/pricing.ts            the three packages — edit prices & features here
-src/components/               package comparison table, live vitals footer
+src/lib/pricing.ts            the three packages and care plans — edit prices & features here
+src/lib/vitals.ts             live page measurements, shared by every widget
+src/components/               comparison table, live vitals, speed comparison, scroll reveals
 src/fonts/                    self-hosted woff2 (see below)
 src/app/studies/              design explorations, noindex, kept for reference
 ```
@@ -48,7 +49,10 @@ sheet at `/specs/<id>`; `npm run specs` (with `npm run dev` running) prints
 them to `public/specs/*.pdf` using your installed Chrome or Edge. Rerun it
 after changing anything in `pricing.ts`, or the PDFs go stale.
 
-**The spec-sheet form needs email keys.** `src/app/api/interest/route.ts`
+**Spec sheets are not gated.** Every package links straight to its PDF. The
+form below is optional: a copy by email, or a Zoom call.
+
+**The form needs email keys.** `src/app/api/interest/route.ts`
 emails the prospect their PDF and emails you the lead, via Resend. Set
 `RESEND_API_KEY` and `LEADS_FROM` (a sender on a domain verified in Resend)
 in Vercel. Optional `LEADS_TO` overrides where lead alerts go. Without the
@@ -60,8 +64,14 @@ Vercel function logs.
 three builds. Everything now uses `next/font/local` against `src/fonts/`. Don't
 "tidy up" those woff2 files.
 
-**The vitals footer grades against our budget, not Google's.** It will show
-"missed" in orange when the page exceeds the number we publish, even though
+**One accent colour.** Blue. Green means "taking work" or a pass mark, nothing
+else. `--flame` exists only for the archived studies.
+
+**Outside numbers need a source.** `SpeedCompare.tsx` uses the HTTP Archive's
+2025 Web Almanac, linked on the page. Our own numbers are measured live.
+
+**The vitals widgets grade against our budget, not Google's.** It will show
+"missed" when the page exceeds the number we publish, even though
 Google would still call it good. That's deliberate — a claim you can't fail
 isn't a claim.
 
@@ -71,7 +81,8 @@ pages get added.
 
 ## Known issue
 
-Mobile Lighthouse LCP is **2.6s** against the 1.8s budget the site publishes
-(desktop is 0.5s). ~82% of it is render delay, not payload — fonts and
-hydration on the critical path. Worth fixing before launch, since the site's
-whole argument is that its claims are measurable.
+Lighthouse's default *simulated* mobile run (what PageSpeed Insights shows)
+reports LCP around 2.6–2.9s, over the 1.8s budget the site publishes. With the
+same slow-4G throttling actually applied (`--throttling-method=devtools`) the
+local production build measures 1.5–1.7s, since `inlineCss` was turned on in
+`next.config.ts`. Desktop is about 0.6s.

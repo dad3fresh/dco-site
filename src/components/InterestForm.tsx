@@ -14,9 +14,9 @@ import {
 } from "@/lib/pricing";
 
 const label =
-  "font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-faint";
+  "text-sm font-semibold text-mute";
 const input =
-  "w-full border-[3px] border-ink bg-panel px-3 py-2.5 font-mono text-[0.82rem] text-ink placeholder:text-faint";
+  "min-h-12 w-full border-[3px] border-ink bg-panel px-3 py-3 text-base text-ink placeholder:text-faint";
 
 function Choice({
   checked,
@@ -38,7 +38,7 @@ function Choice({
   return (
     <label
       className={`flex cursor-pointer flex-col gap-1 border-[3px] border-ink p-3 transition-colors ${
-        checked ? "bg-blue text-[var(--on-blue)]" : "bg-panel hover:bg-flame hover:text-[var(--on-flame)]"
+        checked ? "bg-blue text-[var(--on-blue)]" : "bg-panel hover:bg-sunken"
       }`}
     >
       <input
@@ -50,12 +50,12 @@ function Choice({
         className="sr-only"
       />
       <span className="flex items-baseline justify-between gap-3">
-        <span className="font-display text-sm font-black uppercase tracking-[-0.02em]">
+        <span className="font-display text-base font-black">
           {title}
         </span>
         <span className="font-display text-lg font-black tabular-nums">{meta}</span>
       </span>
-      {note && <span className="text-[0.72rem] leading-snug opacity-80">{note}</span>}
+      {note && <span className="text-sm leading-snug">{note}</span>}
     </label>
   );
 }
@@ -109,10 +109,10 @@ export default function InterestForm() {
     const c = status.call === "none" ? null : CALLS[status.call];
     return (
       <div role="status" className="brut flex flex-col gap-4 bg-panel p-6 text-ink">
-        <span className="brut-flat w-fit bg-acid px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-[var(--on-acid)]">
+        <span className="brut-flat w-fit bg-acid px-2 py-0.5 text-sm font-semibold text-[var(--on-acid)]">
           Got it
         </span>
-        <h3 className="font-display text-2xl font-black uppercase tracking-[-0.03em]">
+        <h3 className="font-display text-2xl font-black">
           {status.emailed
             ? `Your ${p.name} spec sheet is on its way`
             : `Here's your ${p.name} spec sheet`}
@@ -125,7 +125,7 @@ export default function InterestForm() {
         <a
           href={`/specs/${SPECS[p.id].file}`}
           download
-          className="brut press w-fit bg-blue px-5 py-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)]"
+          className="brut press w-fit bg-blue px-5 py-3 text-base font-semibold text-[var(--on-blue)]"
         >
           Download the PDF
         </a>
@@ -135,7 +135,7 @@ export default function InterestForm() {
               <>
                 Pick a time for your {c.name.toLowerCase()}:{" "}
                 <a href={BOOKING_URL} target="_blank" rel="noreferrer noopener" className="font-semibold text-blue underline">
-                  open the calendar ↗
+                  open the calendar
                 </a>
               </>
             ) : (
@@ -155,7 +155,7 @@ export default function InterestForm() {
   return (
     <form onSubmit={submit} className="brut relative flex flex-col gap-5 bg-panel p-5 text-ink sm:p-6">
       <fieldset className="flex flex-col gap-2">
-        <legend className={`${label} mb-2`}>1 · Which package?</legend>
+        <legend className={`${label} mb-2`}>Which package?</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {PACKAGE_ORDER.map((id) => (
             <Choice
@@ -173,11 +173,11 @@ export default function InterestForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className={label}>2 · Your name</span>
+          <span className={label}>Your name</span>
           <input name="name" required autoComplete="name" className={input} />
         </label>
         <label className="flex flex-col gap-2">
-          <span className={label}>Email, where the spec sheet goes</span>
+          <span className={label}>Email</span>
           <input name="email" type="email" required autoComplete="email" className={input} />
         </label>
         <label className="flex flex-col gap-2 sm:col-span-2">
@@ -187,16 +187,16 @@ export default function InterestForm() {
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className={`${label} mb-2`}>3 · Want a Zoom call too?</legend>
+        <legend className={`${label} mb-2`}>Want a Zoom call too?</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           <Choice
             name="call"
             value="none"
             checked={call === "none"}
             onSelect={() => setCall("none")}
-            title="Just the PDF"
+            title="No call"
             meta=""
-            note="Read it first, reply when ready."
+            note="Just email me the spec sheet."
           />
           {(Object.keys(CALLS) as Exclude<CallId, "none">[]).map((id) => {
             const c = CALLS[id];
@@ -207,7 +207,7 @@ export default function InterestForm() {
                 value={id}
                 checked={call === id}
                 onSelect={() => setCall(id)}
-                title={`${c.name} · ${c.minutes}m`}
+                title={`${c.name}, ${c.minutes} min`}
                 meta={c.price ? money(c.price) : "Free"}
                 note={c.pitch}
               />
@@ -231,7 +231,7 @@ export default function InterestForm() {
       />
 
       {status.state === "error" && (
-        <p role="alert" className="brut-sm bg-flame px-3 py-2.5 font-mono text-[0.72rem] text-[var(--on-flame)]">
+        <p role="alert" className="bg-ink px-3 py-2.5 text-sm font-semibold text-ground">
           {status.message} You can also email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
             {CONTACT_EMAIL}
@@ -243,9 +243,9 @@ export default function InterestForm() {
       <button
         type="submit"
         disabled={sending}
-        className="brut press w-fit cursor-pointer bg-blue px-6 py-3.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[var(--on-blue)] disabled:cursor-wait disabled:opacity-70"
+        className="brut press min-h-12 w-fit cursor-pointer bg-blue px-6 py-3 text-base font-semibold text-[var(--on-blue)] disabled:cursor-wait disabled:opacity-70"
       >
-        {sending ? "Sending…" : "Send me the spec sheet"}
+        {sending ? "Sending…" : call === "none" ? "Email it to me" : "Request the call"}
       </button>
     </form>
   );

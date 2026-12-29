@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // ~12 KB of CSS goes in the HTML, so first paint on a slow phone doesn't wait
+  // for a second round trip.
+  experimental: { inlineCss: true },
   images: {
     // Next's default is WebP only. AVIF first buys another ~20-30% on
     // photographic content; WebP stays as the fallback, and browsers that
