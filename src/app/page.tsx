@@ -55,16 +55,6 @@ const WORK = {
 /** Real builds, live now. Each says whose it is, because all three are ours. */
 const MORE_WORK = [
   {
-    name: "Dougie Was Here",
-    kind: "Own project, landing page",
-    href: "https://www.dougiewashere.com",
-    host: "dougiewashere.com",
-    image: "/work/dougie-was-here.webp",
-    alt: "Dougie Was Here landing page: Catch me if you can, take a selfie with Dougie, in huge white, pink and cyan type on black.",
-    summary:
-      "A one-page site for a 60-day trip across Southeast Asia, with a live location, photo uploads and a check-in app to update it from a phone.",
-  },
-  {
     name: "FreshLife",
     kind: "Own project, landing page",
     href: "https://thefresh.life",
@@ -73,6 +63,16 @@ const MORE_WORK = [
     alt: "FreshLife landing page: You just land, in huge black and red type on cream, above the line Move in, it's done, enjoy life.",
     summary:
       "A landing page for people planning a fresh start in Đà Nẵng, Vietnam. It tells the story, answers the hard questions and points everything at one email list.",
+  },
+  {
+    name: "Dougie Was Here",
+    kind: "Own project, landing page",
+    href: "https://www.dougiewashere.com",
+    host: "dougiewashere.com",
+    image: "/work/dougie-was-here.webp",
+    alt: "Dougie Was Here landing page: Catch me if you can, take a selfie with Dougie, in huge white, pink and cyan type on black.",
+    summary:
+      "A one-page site for a 60-day trip across Southeast Asia, with a live location, photo uploads and a check-in app to update it from a phone.",
   },
 ];
 
