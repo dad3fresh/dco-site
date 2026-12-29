@@ -65,14 +65,14 @@ const MORE_WORK = [
       "A one-page site for a 60-day trip across Southeast Asia, with a live location, photo uploads and a check-in app to update it from a phone.",
   },
   {
-    name: "ReelDrop",
-    kind: "Own product, web app",
-    href: "https://www.thereeldrop.com",
-    host: "thereeldrop.com",
-    image: "/work/reeldrop.webp",
-    alt: "ReelDrop sign-in screen: Turn saved travel reels into your own mapped passport.",
+    name: "FreshLife",
+    kind: "Own project, landing page",
+    href: "https://thefresh.life",
+    host: "thefresh.life",
+    image: "/work/freshlife.webp",
+    alt: "FreshLife landing page: You just land, in huge black and red type on cream, above the line Move in, it's done, enjoy life.",
     summary:
-      "A web app that turns saved travel reels into a private map of places, with accounts, a database and location lookup behind it.",
+      "A landing page for people planning a fresh start in Đà Nẵng, Vietnam. It tells the story, answers the hard questions and points everything at one email list.",
   },
 ];
 
